@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0b10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Russian Spire" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <title>Слово Спираль / Russian Spire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="bg-atmosphere" aria-hidden="true">
+    <div class="snow-layer"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <!-- Persistent Top Bar -->
+    <header class="top-bar">
+      <div class="brand-mini" id="btn-home" title="タイトルへ戻る">
+        <span class="brand-sigil">⚜</span>
+        <span class="brand-title">Слово Спираль</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-settings-modal" title="設定 / データ連携" aria-label="設定">⚙️</button>
+        <button class="icon-btn" id="btn-vocab-modal" title="マイ単語帳（トルストイ・メンデレーエフ連動）" aria-label="マイ単語帳">📖</button>
+        <button class="icon-btn" id="btn-codex" title="レリック図鑑" aria-label="レリック図鑑">🏺</button>
+        <button class="icon-btn" id="btn-speech-toggle" title="ロシア語音声 ON/OFF" aria-label="音声切替">🗣️</button>
+        <button class="icon-btn" id="btn-sfx-toggle" title="効果音 ON/OFF" aria-label="効果音切替">🔊</button>
+      </div>
+    </header>
+
+    <!-- Run Progress Map (visible during run) -->
+    <nav id="spire-map" class="spire-map hidden" aria-label="塔の進行状況">
+      <div class="map-node" data-node="0">
+        <span class="node-icon">⚔️</span>
+        <span class="node-label">第1戦</span>
+      </div>
+      <div class="map-connector"></div>
+      <div class="map-node" data-node="1">
+        <span class="node-icon">💀</span>
+        <span class="node-label">精鋭戦</span>
+      </div>
+      <div class="map-connector"></div>
+      <div class="map-node" data-node="2">
+        <span class="node-icon">🔥</span>
+        <span class="node-label">休憩所</span>
+      </div>
+      <div class="map-connector"></div>
+      <div class="map-node" data-node="3">
+        <span class="node-icon">👑</span>
+        <span class="node-label">ボス戦</span>
+      </div>
+    </nav>
+
+    <!-- Dynamic Screen Root -->
+    <main id="screen-root" class="screen-root"></main>
+  </div>
+
+  <!-- Global Modal Overlay (Relic Codex / My Vocab / Confirm) -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel parchment-dark">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button id="modal-close" class="icon-btn" aria-label="閉じる">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating Damage / Status Toast Layer -->
+  <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
